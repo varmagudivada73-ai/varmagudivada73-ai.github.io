@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple HTML varma Calculator</title>
+    <style>
+        body {        
+          background-image: url('/storage/emulated/0/DCIM/Restored/IMG_20260102_085151_254.png'); 
+          background-size:25% 25%;
+          
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+          padding:30px;
+        }
+        .calculator {
+          
+            background-color:rgba(0,0,0,0.7);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px ;
+        }
+        #display {
+            width: 100%;
+            height: 50px;
+            background-color: rgba(255,255,255,0.4);
+            font-size: 24px;
+            text-align: right;
+            padding: 5px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            border: 30px;
+            border-radius: 5px;
+          color:rgba(255,255,0,1);
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        button {
+            padding: 20px;
+            font-size: 19px;
+            cursor: pointer;
+            border: none;
+            border-radius: 53px;
+            background-color: #e0e0e0;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #d4d4d4;
+        }
+        button.operator {
+            background-color: #ff9500;
+            color: white;
+        }
+        button.operator:hover {
+            background-color: #e08500;
+        }
+        button.clear {
+            background-color: #ff3b30;
+            color: white;
+        }
+        button.clear:hover {kq
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+  <div id="more-values" style="display: none;">
+  <button onclick="appendValue('×')">×</button>
+    <button onclick="appendValue('π')">&pi;</button>
+  <button onclick="appendValue('√')">&radic;</button>
+  <button onclick="appendValue('^')">^</button>
+    <button onclick="appendValue('°')">°</button>
+    <button onclick="appendValue('℅')">℅</button>
+</div>
+
+
+<div class="calculator">
+  <p style="color:red">VARMA CALCULATOR</p>
+    <input type="text" id="display" readonly>
+    
+    <div class="buttons">
+        <button onclick="appendValue('/')" class="operator">/</button>
+        <button onclick="appendValue('-')" class="operator">-</button>
+            
+      <button onclick="appendValue('+')" class="operator">+</button>
+      <button class="clear" onclick="clearDisplay()">C</button>
+      
+      <button id="sym-btn" class="operator">sym</button>
+      
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+         <button onclick="appendValue('%')" class="operator">%</button>
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="appendValue('*')" class="operator">*</button>
+      
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+      <button style="background-color:#ADD8E6" onclick="appendValue('00')">00</button>
+        <button style="background-color:#ADD8E6" onclick="appendValue('0')">0</button>
+      <button  onclick="appendValue('.')">.</button>
+      <button style="background-color:#00FFFF" onclick="calculateResult()">=</button>
+    </div>
+</div>
+
+<script>
+  document.getElementById('sym-btn').addEventListener('click', function() {
+    var extraValues = document.getElementById('more-values');
+    if (extraValues.style.display === 'none') {
+        extraValues.style.display = 'block'; // Shows the values
+    } else {
+        extraValues.style.display = 'none';  // Hides them again
+    }
+});
+
+
+    const display = document.getElementById('display');
+
+    // Adds numbers or operators to the screen
+    function appendValue(input) {
+        display.value += input;
+    }
+
+    // Completely clears the display screen
+    function clearDisplay() {
+        display.value = '';
+    }
+
+    // Evaluates and processes the math equation
+    function calculateResult() {
+        try {
+            // eval parses the string equation and outputs the calculated number
+            display.value = eval(display.value);
+        } 
+      catch (error) {
+            display.value = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
